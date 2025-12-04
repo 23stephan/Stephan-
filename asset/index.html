@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUJA | Luxury Vehicles</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght=400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="#">LUJA</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#mobil">Mobil</a></li>
+                <li><a href="#motor">Motor</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>KOLEKSI MEWAH LUJA</h1>
+            <p>Eksklusivitas dan Performa Tak Tertandingi</p>
+            <a href="#mobil" class="cta-button">Jelajahi Kendaraan</a>
+        </section>
+
+        <section id="mobil" class="vehicle-section">
+            <h2>Pilihan Mobil Sport Premium</h2>
+            <div class="vehicle-grid" id="car-list">
+                </div>
+        </section>
+
+        <section id="motor" class="vehicle-section">
+            <h2>Koleksi Motor Gede Eksklusif</h2>
+            <div class="vehicle-grid" id="motorcycle-list">
+                </div>
+        </section>
+
+        <div id="detail-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h3 id="modal-title"></h3>
+                <img id="modal-image" src="" alt="Vehicle Image">
+                <div id="modal-details">
+                    </div>
+                <button class="buy-button" onclick="alert('Ini hanya contoh. Silakan hubungi kami untuk pembelian!');">Beli Sekarang</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer id="kontak">
+        <div class="footer-content">
+            <p>&copy; 2025 LUJA. Hak Cipta Dilindungi.</p>
+            <div class="contact-info">
+                <p>Hubungi Kami:</p>
+                <p>📞 **+62 877 6321 4499**</p>
+                <p>Email: info@luja.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

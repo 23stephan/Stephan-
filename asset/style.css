@@ -1,0 +1,333 @@
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Warna Gelap & Mewah */
+    --color-bg-dark: #121212; /* Latar belakang sangat gelap */
+    --color-text-light: #e0e0e0; /* Teks terang */
+    --color-accent: #DAA520; /* Emas/Kuning Mewah untuk aksen */
+    --color-primary-dark: #1f1f1f; /* Warna sekunder untuk elemen gelap */
+    --color-secondary-accent: #a3a3a3; /* Abu-abu untuk detail */
+
+    /* Font */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* HEADER/NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(18, 18, 18, 0.95); /* Sedikit transparan agar terlihat elegan */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--color-primary-dark);
+}
+
+.logo a {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--color-accent); /* Logo berwarna emas */
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px rgba(218, 165, 32, 0.5); /* Efek cahaya tipis */
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li {
+    margin-left: 30px;
+}
+
+.navbar ul li a {
+    font-size: 1.1em;
+    padding: 5px 10px;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('images/hero-bg.jpg') no-repeat center center/cover; /* Ganti dengan gambar latar belakang mewah Anda */
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* Overlay gelap agar teks lebih jelas */
+}
+
+.hero * {
+    z-index: 10;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 4em;
+    margin-bottom: 15px;
+    color: var(--color-text-light);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.hero p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    color: var(--color-secondary-accent);
+}
+
+.cta-button {
+    background-color: var(--color-accent);
+    color: var(--color-bg-dark);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #ffd700; /* Emas lebih terang saat hover */
+    transform: scale(1.05);
+}
+
+/* VEHICLE SECTIONS */
+.vehicle-section {
+    padding: 80px 50px;
+    text-align: center;
+}
+
+.vehicle-section h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    margin-bottom: 50px;
+    color: var(--color-accent);
+    position: relative;
+}
+
+.vehicle-section h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--color-accent);
+    margin: 10px auto 0;
+}
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* KARTU KENDARAAN */
+.vehicle-card {
+    background-color: var(--color-primary-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-align: left;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(218, 165, 32, 0.2); /* Efek bayangan emas saat dihover */
+}
+
+.vehicle-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--color-accent);
+}
+
+.vehicle-info {
+    padding: 20px;
+}
+
+.vehicle-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: var(--color-text-light);
+}
+
+.vehicle-info p {
+    color: var(--color-secondary-accent);
+}
+
+/* MODAL DETAIL */
+.modal {
+    display: none; /* Sembunyikan secara default */
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8); /* Latar belakang gelap transparan */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: var(--color-primary-dark);
+    margin: 5% auto;
+    padding: 40px;
+    border: 1px solid var(--color-accent);
+    width: 80%;
+    max-width: 800px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(218, 165, 32, 0.3);
+    position: relative;
+    text-align: center;
+}
+
+.close-button {
+    color: var(--color-accent);
+    float: right;
+    font-size: 40px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #ffd700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modal-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    margin: 20px 0;
+    border-radius: 5px;
+    border: 2px solid var(--color-secondary-accent);
+}
+
+#modal-details {
+    text-align: left;
+    margin-bottom: 30px;
+    line-height: 2;
+}
+
+#modal-details p strong {
+    color: var(--color-accent);
+}
+
+.buy-button {
+    /* Gaya tombol beli yang mewah */
+    background-color: var(--color-accent);
+    color: var(--color-bg-dark);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.buy-button:hover {
+    background-color: #ffd700;
+}
+
+
+/* FOOTER */
+footer {
+    background-color: var(--color-primary-dark);
+    padding: 40px 50px;
+    border-top: 1px solid var(--color-bg-dark);
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-info p {
+    margin: 5px 0;
+}
+
+.contact-info p:first-child {
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 10px;
+}
+
+/* Tambahkan Media Queries untuk Responsif */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .navbar ul {
+        display: none; /* Sembunyikan menu di mobile, bisa diganti dengan menu hamburger */
+    }
+
+    .hero h1 {
+        font-size: 2.5em;
+    }
+
+    .vehicle-section {
+        padding: 50px 20px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-info {
+        margin-top: 20px;
+    }
+}
